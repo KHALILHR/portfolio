@@ -262,9 +262,9 @@ h1{font:700 clamp(2.05rem,5.8cqw,3.45rem)/1.16 var(--sans);letter-spacing:-.045e
 .available{color:var(--green)}
 .available:before{content:"";width:8px;height:8px;background:var(--green);border-radius:100%;box-shadow:0 0 10px #a4eb8477}
 .actions{margin:1.65rem 0 1.25rem;gap:.75rem;flex-wrap:wrap}
-.actions>*,.action-button,#unlock{min-height:2.6rem;border:1px solid #ffffff38;border-radius:7px;padding:.6rem 1rem;gap:.55rem;font:700 .9rem var(--sans);text-decoration:none;color:white;background:#ffffff10;justify-content:center}
-.actions a,#unlock{background:#c74416;border-color:#ff8145}
-.actions>*:hover,.action-button:hover,#unlock:hover{filter:brightness(1.18);border-color:#ffc9aa}
+.actions>*,.action-button{min-height:2.6rem;border:1px solid #ffffff38;border-radius:7px;padding:.6rem 1rem;gap:.55rem;font:700 .9rem var(--sans);text-decoration:none;color:white;background:#ffffff10;justify-content:center}
+.actions a{background:#c74416;border-color:#ff8145}
+.actions>*:hover,.action-button:hover{filter:brightness(1.18);border-color:#ffc9aa}
 .guide{color:#e5cfe1;font-size:.92rem}
 .inline-command{color:#ffab78;font:inherit;text-decoration:underline;text-underline-offset:3px}
 .command-line{display:flex;gap:.58rem;align-items:center;margin-top:1rem}
@@ -292,12 +292,52 @@ kbd{margin-right:.2rem}
 #feed{max-height:11rem;overflow:auto}
 .notice{gap:.7rem;padding:.6rem .4rem;font-size:.9rem}
 .notice time{margin-left:auto;font-size:.8rem;color:#d5cdda}
-#lock-screen{padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;text-align:center;background:#12071c57;backdrop-filter:blur(24px)}
-#lock-screen[open]{display:grid;place-items:center}
-#lock-screen .brand{margin-top:6vh;width:4.6rem;aspect-ratio:1}
-#lock-screen time{font:700 clamp(4.2rem,11vw,7.4rem)/1.1 var(--sans);letter-spacing:-.05em}
-#lock-screen h2{margin:.6rem 0 1.4rem}
-#lock-screen p{font-size:1.16rem;margin:.3rem 0}
+/* The greeter uses the same wallpaper as the desktop. */
+body:not(.session-visible) :is(.top-bar,#desktop,#dock){visibility:hidden}
+body:not(.session-visible):not(:has(#lock-screen[open])) .wallpaper{visibility:hidden}
+#lock-screen{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;text-align:center;background:transparent;color:white;overflow:auto}
+#lock-screen::backdrop{background:linear-gradient(180deg,#10042147,#1706224d 50%,#18082883);backdrop-filter:blur(7px)}
+.greeter{display:grid;grid-template-rows:auto 1fr auto;align-items:center;min-height:100%;text-shadow:0 2px 12px #210b2a66}
+.greeter-panel{display:flex;align-items:center;justify-content:flex-end;gap:.85rem;padding:.72rem 1.25rem}
+.greeter-panel .icon{width:1.1rem;height:1.1rem;stroke-width:2.2}
+.greeter-content{display:grid;justify-items:center;gap:clamp(2rem,7.5dvh,5.5rem);padding:1rem .5rem 1.6rem;animation:welcome .36s ease-out}
+@keyframes welcome{from{opacity:0;transform:translateY(12px)}}
+.greeter-clock time{display:block;font:700 clamp(3.4rem,min(15vw,11dvh),6.8rem)/1.08 var(--sans);letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.greeter-clock p{font-size:clamp(1rem,2.3dvh,1.3rem);margin:.42rem 0 0}
+#unlock{display:flex;flex-direction:column;align-items:center;font-family:var(--sans);text-shadow:inherit;outline:none}
+.user-picture{display:grid;place-items:center;height:clamp(5.6rem,14dvh,8.4rem);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#ff9448 0%,#e95420 39%,#ad2459 78%,#771b59);color:white;font-size:clamp(2.05rem,5dvh,3.35rem);font-weight:700;letter-spacing:-.06em;border:3px solid #ffffffcf;box-shadow:0 6px 26px #1a062755,inset 0 1px 4px #fff3}
+.user-name{margin:.9rem 0 1.45rem;font-size:clamp(1.55rem,3.4dvh,2rem);font-weight:700;letter-spacing:-.035em}
+.login-action{display:block;padding:.82rem 1.25rem;border:1px solid #fffb;border-radius:.65rem;background:#29192ac9;box-shadow:0 3px 12px #180c2733;text-shadow:none;font-size:1rem;transition:background .16s,border-color .16s}
+.login-action .icon{display:inline-block;width:1.12rem;height:1.12rem;vertical-align:middle;margin-left:.72rem;stroke-width:2.2}
+#unlock:hover .login-action,#unlock:active .login-action{background:#af3814;border-color:#ffab73}
+#unlock:focus-visible .login-action{outline:2px solid #ff914e;outline-offset:3px}
+.ubuntu-wordmark{display:flex;align-items:center;justify-content:center;gap:.23em;font-size:1.72rem;font-weight:700;letter-spacing:-.05em;line-height:1.2}
+.ubuntu-wordmark svg{width:1.05em;height:1.05em}
+.greeter>.ubuntu-wordmark{margin:1rem 0 max(4.5dvh,1.25rem);opacity:.93}
+#startup{position:fixed;inset:0;width:100%;height:100%;background:radial-gradient(ellipse at center,#350f2c,#210b20 65%,#150a17);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.1rem;outline:none}
+#startup .ubuntu-wordmark{font-size:clamp(2.7rem,8vw,4.7rem)}
+.boot-dots{display:flex;gap:.74rem}
+.boot-dots i{background:#faf1fa;width:.55rem;height:.55rem;border-radius:50%;animation:boot-pulse .85s infinite}
+.boot-dots i:nth-child(2){animation-delay:.13s}
+.boot-dots i:nth-child(3){animation-delay:.26s}
+.boot-dots i:nth-child(4){animation-delay:.39s}
+.boot-dots i:nth-child(5){animation-delay:.52s}
+@keyframes boot-pulse{0%,36%{background:#e95420}54%,100%{background:#faf1fa}}
+#lock-screen.starting .greeter,.tap-instruction{display:none}
+@media (pointer:coarse), (max-width:540px){
+  .key-instruction,.login-action .icon{display:none}
+  .tap-instruction{display:inline}
+  .login-action{min-width:12rem}
+}
+@media(max-height:520px) and (min-width:500px){
+  .greeter-content{grid-template-columns:1fr 1fr;align-items:center;gap:1rem;padding:.2rem 1rem}
+  .greeter-clock time{font-size:clamp(2rem,6vw,3.25rem)}
+  .greeter>.ubuntu-wordmark{font-size:1.35rem;margin:.55rem 0 .9rem}
+  .user-picture{height:4.2rem;font-size:1.55rem}
+  .user-name{margin:.35rem 0 .8rem;font-size:1.35rem}
+  .login-action{min-width:0;padding:.72rem}
+}
+@media(forced-colors:active){#unlock:focus-visible .login-action{outline:3px solid Highlight}}
 .options{gap:.75rem;margin:1rem 0;align-items:flex-start}
 .options button{font-size:.86rem;flex:1}
 .options button:before{display:block;content:"";aspect-ratio:1.75;border-radius:9px;background:linear-gradient(160deg,#311155,#a4235e 47%,#ff723a 68%,#54104f 69%,#180b2b);border:2px solid transparent;margin-bottom:.35rem}
@@ -479,7 +519,30 @@ kbd{margin-right:.2rem}
     </section>
     <nav id="quick-commands" aria-label="Quick terminal commands"></nav>
   </main>
-  <dialog id="lock-screen" aria-label="Portfolio lock screen"><div><time id="lock-time"></time><p id="lock-date"></p><svg class="brand" aria-hidden="true"><use href="#i-ubuntu"/></svg><h2>Khalil Hnich</h2><button type="button" id="unlock">Unlock portfolio</button></div></dialog>
+  <dialog id="lock-screen" aria-label="Ubuntu portfolio login">
+    <div class="greeter">
+      <div class="greeter-panel" aria-hidden="true">
+        <svg class="icon"><use id="g-network" href="#i-wifi"/></svg>
+        <svg class="icon"><use id="g-sound" href="#i-muted"/></svg>
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 3v9m-5.5-6a8.5 8.5 0 1 0 11 0"/></svg>
+      </div>
+      <div class="greeter-content">
+        <div class="greeter-clock"><time id="lock-time"></time><p id="lock-date"></p></div>
+        <button id="unlock" type="button" autofocus>
+          <span class="user-picture" aria-hidden="true">KH</span>
+          <span class="user-name">Khalil Hnich</span>
+          <span class="login-action"><span class="key-instruction">Press <strong>Enter</strong> to </span><span class="tap-instruction">Tap to </span><span id="login-verb">log in</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-return"/></svg>
+          </span>
+        </button>
+      </div>
+      <div class="ubuntu-wordmark" aria-hidden="true"><svg><use href="#i-ubuntu"/></svg>ubuntu</div>
+    </div>
+    <button type="button" id="startup" aria-label="Skip Ubuntu startup" hidden>
+      <span class="ubuntu-wordmark" aria-hidden="true"><svg><use href="#i-ubuntu"/></svg>ubuntu</span>
+      <span class="boot-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+  </dialog>
   <noscript><p class="noscript">Turn on JavaScript to use the portfolio and download the CV.</p></noscript>
 <script type="text/plain" id="font-licenses">
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -1484,6 +1547,7 @@ function updateClock(){
 function applyPrefs(){
   document.documentElement.dataset.bg=prefs.bg;
   document.documentElement.toggleAttribute("data-still",prefs.still);
+  byId("g-sound").setAttribute("href",prefs.sound?"#i-sound":"#i-muted");
   byId("sound-icon").setAttribute("href",prefs.sound?"#i-sound":"#i-muted");
   updateClock();
   try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}
@@ -1526,7 +1590,7 @@ function settingsView(){
     row.append(switcher);return row;
   }
   return [heading("Wallpaper"),options,toggle("24-hour clock","clock24"),toggle("Reduce motion","still"),
-    toggle("Startup and unlock sound","sound"),element("small","","Startup sound plays on the first interaction. Preferences are saved in this browser."),
+    toggle("Startup and unlock sound","sound"),element("small","","Sound plays when you log in or unlock. Preferences are saved in this browser."),
     button("Reset window layout","action-button",resetLayout),
     element("small","","Drag a title bar to either edge to tile windows. Double-click it to maximize. Ctrl + Alt + T opens Terminal. F6 switches windows.")];
 }
@@ -1547,18 +1611,67 @@ document.addEventListener("click",e=>{
   if(e.target.closest("a[download]"))notify("CV download requested","download");
 });
 function network(){
+  byId("g-network").setAttribute("href",navigator.onLine?"#i-wifi":"#i-wifi-off");
   byId("network-icon").setAttribute("href",navigator.onLine?"#i-wifi":"#i-wifi-off");
   byId("connection").textContent=navigator.onLine?"Online":"Offline";
 }
 for(const name of ["online","offline"])window.addEventListener(name,()=>{
   network();notify(navigator.onLine?"Back online":"Network disconnected",navigator.onLine?"wifi":"wifi-off");
 });
+// A password-free portfolio session. The desktop stays inert behind the modal.
 const lock=byId("lock-screen");
-function lockSession(){
-  closeMenus();updateClock();lock.showModal();byId("unlock").focus();
+const startup=byId("startup");
+const unlock=byId("unlock");
+let startupTimer;
+let started=false;
+function finishStartup(){
+  clearTimeout(startupTimer);
+  startup.hidden=true;
+  lock.classList.remove("starting");
+  if(lock.open) unlock.focus({preventScroll:true});
 }
-byId("unlock").onclick=()=>lock.close();
-lock.onclose=()=>{chime();if(current())focusApp(current())};
+function lockSession(){
+  closeMenus();
+  updateClock();
+  const boot=!started && !prefs.still && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.body.classList.remove("session-visible");
+  byId("login-verb").textContent=started?"unlock":"log in";
+  lock.setAttribute("aria-label",started?"Portfolio lock screen":"Ubuntu portfolio login");
+  startup.hidden=!boot;
+  lock.classList.toggle("starting",boot);
+  lock.showModal();
+  if(boot){
+    startup.focus({preventScroll:true});
+    startupTimer=setTimeout(finishStartup,1500);
+  }else finishStartup();
+}
+function enterSession(){
+  if(!lock.open)return;
+  clearTimeout(startupTimer);
+  lock.close();
+  startup.hidden=true;
+  lock.classList.remove("starting");
+  document.body.classList.add("session-visible");
+  if(!started){
+    started=true;
+    launch("terminal");
+    notify("Portfolio session started","terminal");
+  }else if(current())focusApp(current());
+  else byId("apps-toggle").focus();
+  chime();
+}
+startup.onclick=finishStartup;
+unlock.onclick=enterSession;
+lock.addEventListener("cancel",event=>{
+  event.preventDefault();
+  if(!startup.hidden)finishStartup();
+});
+document.addEventListener("keydown",event=>{
+  if(!lock.open||event.isComposing||event.altKey||event.ctrlKey||event.metaKey||event.key!=="Enter")return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if(!event.repeat)enterSession();
+},true);
 function menuAction(target,label,glyph,action){
   const item=button("","menu-entry",()=>{closeMenus();action()});
   item.append(icon(glyph),label);byId(target).append(item);
@@ -1623,16 +1736,7 @@ paintStars();
 network();
 applyPrefs();
 setInterval(updateClock,10000);
-if(prefs.sound){
-  function onStart(){
-    document.removeEventListener("pointerdown",onStart);
-    document.removeEventListener("keydown",onStart);chime();
-  }
-  document.addEventListener("pointerdown",onStart);
-  document.addEventListener("keydown",onStart);
-}
-launch("terminal",false);
-notify("Portfolio session started","terminal");
+lockSession();
 
 </script>
 </body>
