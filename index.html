@@ -76,202 +76,6 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   stroke-linejoin: round;
 }
 
-.wallpaper {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 90% 92%, #803b30 0%, #4a232d 27%, transparent 65%),
-    radial-gradient(ellipse at 6% 20%, #382033, transparent 70%),
-    linear-gradient(150deg, #1c151f, #22151f 65%, #2b1923);
-}
-.wallpaper::before {
-  position: absolute;
-  content: "";
-  inset: 0;
-  background-image: linear-gradient(#ffc4dc 1px, transparent 1px), linear-gradient(90deg, #ffc4dc 1px, transparent 1px);
-  background-size: 37px 37px;
-  background-position: 50% 50%;
-  opacity: .075;
-  mask-image: linear-gradient(145deg, #000, transparent 80%);
-}
-.wallpaper canvas { width: 100%; height: 100%; display: block; }
-.top-bar {
-  height: var(--panel-height);
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  padding-inline: clamp(.75rem, 2vw, 2rem);
-  gap: 1rem;
-  background: #18151b;
-  border-bottom: 1px solid #413240;
-  box-shadow: 0 3px 15px #120d1344;
-  position: relative;
-  z-index: 5;
-  font-size: .875rem;
-  font-weight: 700;
-}
-.top-left, .top-right, .applications-button {
-  display: flex;
-  align-items: center;
-  gap: .875rem;
-}
-.top-right { justify-self: end; color: #e4d6de; }
-.top-right .icon { width: 1.0625rem; height: 1.0625rem; }
-.top-divider { width: 1px; height: 1rem; background: #594754; }
-.workspace-label { color: var(--muted); font-weight: 400; }
-.applications-button {
-  gap: .5rem;
-  border: 0;
-  background: transparent;
-  padding: .375rem .25rem;
-  border-radius: .375rem;
-}
-.applications-button .icon { color: var(--accent); }
-.clock { white-space: nowrap; }
-.app-menu {
-  position: fixed;
-  inset: calc(var(--panel-height) + .45rem) auto auto clamp(.75rem, 2vw, 2rem);
-  margin: 0;
-  padding: .5rem;
-  width: min(14.5rem, calc(100vw - 1.5rem));
-  border: 1px solid var(--border);
-  border-radius: .75rem;
-  background: #281f2a;
-  box-shadow: 0 12px 45px #100711aa;
-}
-
-.workspace { width: min(72rem, calc(100% - 5rem)); margin-inline: auto; padding-block: 3.25rem 1.75rem; }
-.intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; margin-bottom: 2.25rem; }
-.availability {
-  display: inline-flex;
-  align-items: center;
-  gap: .625rem;
-  margin: 0;
-  color: #d8edda;
-  font: .8125rem var(--mono);
-}
-.availability span, .desktop-session span {
-  display: block;
-  width: .4375rem;
-  height: .4375rem;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 .65rem #a7e3a866;
-}
-h1 {
-  margin: .55rem 0 .35rem;
-  font-size: clamp(3.2rem, 6.4vw, 5.375rem);
-  line-height: 1.06;
-  letter-spacing: -.07em;
-}
-h1 span { color: var(--orange); padding-left: .02em; }
-.subtitle { margin: 0; color: #e0ccd9; font-size: clamp(.98rem, 1.5vw, 1.1875rem); line-height: 1.6; }
-.subtitle-divider { color: var(--accent); margin-inline: .28em; }
-.download-button, .action-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  gap: .625rem;
-  width: max-content;
-  max-width: 100%;
-  min-height: 2.75rem;
-  padding: .625rem 1rem;
-  border: 1px solid #b85840;
-  border-radius: .5rem;
-  background: #522c31;
-  color: #ffe3d6;
-  font-weight: 700;
-  text-decoration: none;
-  font-size: .875rem;
-}
-.intro .download-button { align-self: flex-end; margin-bottom: .15rem; }
-.download-button:hover, .action-button:hover { background: #703b3c; }
-.download-button .icon { width: 1.125rem; height: 1.125rem; }
-
-.workspace-grid { display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; gap: 1.25rem; align-items: start; }
-.window { border: 1px solid var(--border); border-radius: .875rem; overflow: hidden; box-shadow: 0 .75rem 2.8rem #0f09125c; }
-.terminal { display: flex; flex-direction: column; height: clamp(26rem, 50vh, 34rem); background: #231522; position: relative; }
-.terminal.is-maximized { position: fixed; height: auto; inset: calc(var(--panel-height) + .6rem) .75rem .75rem; z-index: 10; }
-.window-bar {
-  flex-shrink: 0;
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: center;
-  min-height: 3rem;
-  padding-inline: .875rem;
-  gap: .5rem;
-  border-bottom: 1px solid #4e3b4c;
-  background: linear-gradient(180deg, #332934, #2b222d);
-}
-.window-emblem { color: #eab7cc; }
-.window-emblem .icon { width: 1.125rem; height: 1.125rem; }
-.window-bar h2 { margin: 0; font: .875rem var(--mono); color: #f0e2eb; }
-.window-controls { justify-self: end; display: flex; gap: .375rem; }
-.window-control {
-  width: 1.625rem;
-  height: 1.625rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #463845;
-  color: #f3e5ee;
-}
-.window-control .icon { width: .95rem; height: .95rem; stroke-width: 1.95; }
-.window-control:hover { background: #654e60; }
-.close-control { color: #22101a; background: #f17e59; }
-.close-control:hover { background: #ff9c79; }
-.terminal-scroll {
-  flex: 1;
-  min-height: 0;
-  padding: 1.65rem 1.75rem 1.35rem;
-  overflow: auto;
-  scrollbar-color: #715466 transparent;
-  overscroll-behavior: contain;
-  font: .9375rem/1.65 var(--mono);
-  background: radial-gradient(ellipse at 0% 0%, #362033, transparent 75%), #221522;
-}
-.terminal-output { overflow-wrap: anywhere; }
-.boot p { margin: 0; }
-.boot-brand { display: flex; align-items: center; gap: .92rem; margin-bottom: 1.65rem; }
-.boot-icon {
-  display: grid;
-  place-items: center;
-  height: 3.45rem;
-  width: 3.45rem;
-  flex: none;
-  color: #25141b;
-  background: linear-gradient(145deg, #ff996b, #e95a30);
-  border: 1px solid #ff9e79;
-  border-radius: .85rem;
-  box-shadow: 0 4px 22px #ef693336, inset 0 1px #ffc29a;
-}
-.boot-icon .icon { width: 2.125rem; height: 2.125rem; }
-.boot-title { font: 700 1.25rem/1.25 var(--sans); }
-.boot-caption { color: var(--subtle); font-size: .8125rem; }
-.boot p.boot-status { color: #d8bfd3; margin-bottom: .8rem; }
-.boot-status span { color: var(--green); margin-right: .48rem; }
-.boot-welcome { color: #e9d8e6; }
-.inline-command {
-  color: #ffb394;
-  background: #4f2932;
-  font: inherit;
-  padding: 0 .3em;
-  border-radius: .25rem;
-  border: 1px solid #714250;
-}
-.command-line {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  max-width: 100%;
-  margin-top: 1.35rem;
-}
 .prompt { flex: none; white-space: nowrap; color: #eee2e9; }
 .prompt span { color: var(--green); }
 .prompt b { color: #a7cdfa; font-weight: 400; }
@@ -311,19 +115,6 @@ h1 span { color: var(--orange); padding-left: .02em; }
 }
 .run-command:hover { color: var(--accent); }
 .run-command .icon { width: 1rem; height: 1rem; }
-.terminal-status {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .55rem 1.25rem;
-  align-items: center;
-  flex: none;
-  color: #cdbdc9;
-  font: .75rem var(--mono);
-  background: #281e29;
-  border-top: 1px solid #4b3849;
-  padding: .65rem 1.15rem;
-}
-.terminal-status span { display: flex; align-items: center; gap: .375rem; }
 kbd {
   padding: .1rem .28rem;
   font: inherit;
@@ -332,116 +123,6 @@ kbd {
   border-radius: .2rem;
   color: #f3e5ed;
 }
-.terminal-idle {
-  align-self: stretch;
-  min-height: 15rem;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  background: #231924;
-  padding: 1rem;
-}
-.terminal-idle p { margin: .75rem 0; color: var(--muted); }
-.terminal-idle .action-button { margin-top: .25rem; }
-
-.shortcuts {
-  padding: 1rem;
-  background: linear-gradient(155deg, #2e232f, #271d29 75%);
-  border: 1px solid #503e50;
-  border-radius: .875rem;
-  box-shadow: 0 .75rem 2.8rem #0f091239;
-}
-.shortcuts h2 {
-  display: flex;
-  align-items: center;
-  gap: .55rem;
-  font-size: .9rem;
-  margin: 0 0 .95rem;
-  padding: .1rem 0 .85rem;
-  border-bottom: 1px solid #4a3b49;
-}
-.shortcuts h2 .icon { color: #e3a995; width: 1.125rem; height: 1.125rem; }
-.shortcut-list { display: grid; gap: .37rem; }
-.shortcut-button, .menu-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: .625rem;
-  text-align: left;
-  border: 1px solid transparent;
-  padding: .29rem .32rem;
-  border-radius: .6rem;
-  background: transparent;
-}
-.shortcut-button:hover, .menu-item:hover { border-color: #5c4458; background: #3c2b3b; }
-.shortcut-text { flex: 1; min-width: 0; font-size: .875rem; font-weight: 700; }
-.command-tag { color: #c8b4c5; font: .74rem var(--mono); }
-.app-icon {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 2.1875rem;
-  height: 2.1875rem;
-  border-radius: .57rem;
-  color: var(--icon-light);
-  border: 1px solid var(--icon-edge);
-  background: linear-gradient(145deg, var(--icon-bg), var(--icon-dark));
-  box-shadow: inset 0 1px #ffffff16, 0 2px 5px #10081255;
-}
-.app-icon .icon { width: 1.125rem; height: 1.125rem; }
-.app-terminal { --icon-bg: #5a3b58; --icon-dark: #36263d; --icon-edge: #8f6387; --icon-light: #f5d3ed; }
-.app-about { --icon-bg: #704a76; --icon-dark: #472b51; --icon-edge: #906a98; --icon-light: #f3dbff; }
-.app-projects { --icon-bg: #894a35; --icon-dark: #5e2d24; --icon-edge: #b46c50; --icon-light: #ffe2ce; }
-.app-skills { --icon-bg: #3e6358; --icon-dark: #29463f; --icon-edge: #61877a; --icon-light: #d0f8e7; }
-.app-cv { --icon-bg: #3d557c; --icon-dark: #293956; --icon-edge: #607b9e; --icon-light: #dbe9ff; }
-.app-contact { --icon-bg: #78485a; --icon-dark: #4d2a43; --icon-edge: #a46d87; --icon-light: #ffdfed; }
-.app-help { --icon-bg: #635363; --icon-dark: #3b303e; --icon-edge: #847083; --icon-light: #f3e2ef; }
-
-.desktop-footer { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 1.65rem; }
-.desktop-session, .desktop-location {
-  display: flex;
-  align-items: center;
-  gap: .5rem;
-  color: #f0d5e2;
-  font: .8125rem var(--mono);
-}
-.desktop-location { justify-self: end; }
-.desktop-location .icon { color: #ffaf91; width: 1rem; height: 1rem; }
-.dock {
-  display: flex;
-  gap: .55rem;
-  width: max-content;
-  max-width: 100%;
-  justify-content: center;
-  background: #251b26eb;
-  padding: .55rem .7rem .66rem;
-  border: 1px solid #5d4354;
-  border-radius: 1rem;
-  box-shadow: 0 8px 30px #190e1c85;
-}
-.dock-button {
-  padding: 0;
-  border: 0;
-  border-radius: .6rem;
-  background: transparent;
-  position: relative;
-}
-.dock-button:hover .app-icon { filter: brightness(1.25); }
-.dock .app-icon { width: 2.55rem; height: 2.55rem; }
-.dock .app-icon .icon { width: 1.35rem; height: 1.35rem; }
-.dock-button[aria-pressed="true"]::after {
-  content: "";
-  display: block;
-  position: absolute;
-  bottom: -.43rem;
-  left: calc(50% - .14rem);
-  width: .28rem;
-  height: .28rem;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.quick-commands { display: none; }
-
 .terminal-entry { margin-top: 1.1rem; }
 .terminal-entry:first-child { margin-top: 0; }
 .command-echo { margin: 0 0 .5rem; white-space: pre-wrap; }
@@ -462,15 +143,6 @@ kbd {
 .error { color: #ffac9a; }
 .terminal-note { color: #d6badf; }
 
-.section-window {
-  width: min(42rem, calc(100% - 1.5rem));
-  max-height: min(86dvh, 48rem);
-  padding: 0;
-  color: var(--text);
-  background: #2a1d2b;
-}
-.section-window[open] { display: flex; flex-direction: column; }
-.section-window::backdrop { background: #110a14b5; backdrop-filter: blur(4px); }
 .section-content { overflow: auto; padding: clamp(1rem, 4vw, 1.8rem); scrollbar-color: #76546c transparent; overscroll-behavior: contain; }
 .section-content > :first-child { margin-top: 0; }
 .section-content > :last-child { margin-bottom: 0; }
@@ -512,70 +184,199 @@ kbd {
 .contact-list div { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .5rem; }
 .contact-list dt { color: var(--muted); }
 .contact-list dd { margin: 0; overflow-wrap: anywhere; }
-.noscript { padding: 1rem; }
-
-@media (max-width: 65rem) {
-  .workspace { width: calc(100% - 3rem); }
-  .workspace-grid { grid-template-columns: minmax(0, 1fr) 14.5rem; gap: 1rem; }
-  .shortcuts { padding: .75rem; }
+:root{--panel:2.35rem;--rail:4.5rem;--base:#29282b;--accent:#ffa17a;--green:#9ae47d}
+body{overflow:hidden;height:100dvh;min-width:0}
+button{background:none;border:0;padding:0}
+button,a{touch-action:manipulation}
+.wallpaper{position:fixed;inset:0;z-index:-1;background:#501849;overflow:hidden}
+.wallpaper:before{content:"";position:absolute;width:clamp(72px,9vw,180px);aspect-ratio:1;left:79%;top:47%;transform:translate(-50%,-50%);border-radius:100%;background:linear-gradient(#fff2a5,#ffaf50);box-shadow:0 0 60px #ff9c40;z-index:1;mask-image:linear-gradient(white 55%,transparent 99%)}
+.wallpaper svg{display:block}
+:root[data-bg="twilight"] .wallpaper{filter:hue-rotate(-69deg) saturate(.8)}
+:root[data-bg="aubergine"] .wallpaper{background:radial-gradient(ellipse at bottom left,#e95420,transparent 70%),linear-gradient(128deg,#751c50,#260e36)}
+:root[data-bg="aubergine"] .wallpaper>*,:root[data-bg="aubergine"] .wallpaper:before{display:none}
+.top-bar,.top-bar button,.row,.actions,.actions>*,.identity,.facts,.facts>span,.terminal-status,.window-bar,.controls,.menu-entry,.options,.tile,.shortcut,.notice,.grid-item{display:flex;align-items:center}
+.top-bar{height:var(--panel);position:relative;background:#1a181bd9;justify-content:space-between;font-size:.9rem;font-weight:700;padding:0 .4rem}
+.top-bar button{height:100%;padding:0 .75rem;gap:.6rem;border-radius:2rem}
+.top-bar button:hover,.top-bar button:focus-visible,#dock button:hover,#dock button.current,.menu-entry:hover,.grid-item:hover,#clear-notices:hover{background:#fff2}
+.top-bar .brand{width:1.32rem;height:1.32rem}
+.top-bar .icon,.facts .icon,.actions .icon{width:1.1rem;height:1.1rem;stroke-width:2}
+#clock-button{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#clock-button.has-news:after{content:"";width:6px;height:6px;background:#ff915d;position:absolute;right:.6rem;top:.4rem;border-radius:50%}
+#desktop{position:fixed;inset:var(--panel) 0 0 var(--rail);overflow:hidden}
+#dock{position:fixed;inset:var(--panel) auto 0 0;width:var(--rail);padding:.5rem .35rem;display:flex;flex-direction:column;gap:.3rem;align-items:center;background:#160f1aab;border-right:1px solid #ffffff0f;backdrop-filter:blur(16px);z-index:2}
+#dock button{width:100%;max-height:3.8rem;min-height:0;flex:1;display:grid;place-items:center;border-radius:.72rem;position:relative}
+#dock .grid-toggle{margin-top:auto}
+#dock button.running:before{content:"";position:absolute;left:-.18rem;height:.45rem;width:.45rem;background:#ff773b;border-radius:50%}
+#dock button:after{content:attr(aria-label);position:absolute;pointer-events:none;background:#242127;padding:.5rem .8rem;white-space:nowrap;left:calc(100% + .75rem);font-size:.875rem;border-radius:8px;box-shadow:0 3px 14px #0004;opacity:0}
+#dock button:is(:focus-visible,:hover):after{opacity:1}
+.tile{width:min(2.88rem,6.9dvh);aspect-ratio:1;justify-content:center;filter:drop-shadow(0 3px 3px #13091b40);transition:transform .16s}
+.tile svg{width:100%;height:100%}
+.tile .icon{width:68%;height:68%;stroke-width:2}
+.tile.about,.tile.skills,.tile.help,.tile.settings{border-radius:24%;background:linear-gradient(#f88448,#d43a1a);width:min(2.55rem,6.25dvh);box-shadow:inset 0 1px #ffffff80,inset 0 -2px #0002}
+.tile.skills{background:linear-gradient(150deg,#32c2a2,#077a73)}
+.tile.settings{background:linear-gradient(#979ca4,#555662)}
+.tile.help{border-radius:50%;background:linear-gradient(#c384fa,#773db4)}
+.tile.settings .icon,.tile.help .icon{width:82%;height:82%}
+#dock button:hover .tile,.shortcut:hover .tile{transform:translateY(-3px) scale(1.07)}
+#shortcuts{position:absolute;top:1.8rem;right:1.15rem;display:grid;gap:clamp(.25rem,1.8vh,1.4rem)}
+.shortcut{width:6rem;padding:.5rem 0;gap:.32rem;flex-direction:column;justify-content:center;border-radius:8px;font-size:.9rem;font-weight:700;text-shadow:0 1px 4px #16051b,0 1px 2px #16051b}
+.shortcut:hover,.shortcut:focus-visible{background:#220f273b;box-shadow:inset 0 0 0 1px #fffc}
+.shortcut .tile{width:3.35rem}
+.shortcut .about,.shortcut .help{width:2.9rem;margin:.225rem}
+.window{position:absolute;display:flex;flex-direction:column;overflow:hidden;background:#282629;border:1px solid #ffffff2b;border-radius:12px;box-shadow:0 10px 28px #09010f66;outline:none;container-type:inline-size;animation:appear .16s ease-out}
+.window.current{box-shadow:0 18px 52px #10031566,0 3px 12px #12051670;border-color:#ffffff40}
+.window.full,.window.tiled{border-radius:0}
+@keyframes appear{from{opacity:0;transform:translateY(6px) scale(.985)}}
+.window-bar{height:2.95rem;flex:none;justify-content:space-between;padding:0 .78rem;background:#39383a;border-bottom:1px solid #131215;cursor:grab;touch-action:none;user-select:none}
+.window:not(.current) .window-bar{background:#302e32;color:#cfccd2}
+.window-bar h2{font:700 .92rem var(--sans);position:absolute;left:50%;transform:translateX(-50%);max-width:calc(100% - 15rem);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.controls{gap:.55rem}
+.controls button{background:#ffffff15;width:1.63rem;height:1.63rem;display:grid;place-items:center;border-radius:50%}
+.controls button:hover{background:#fff3}
+.controls button:last-child{background:#e95420;color:white}
+.controls button:last-child:hover{background:#ff7241}
+.controls .icon{width:1rem;height:1rem;stroke-width:2}
+.grip{position:absolute;touch-action:none}
+.grip.n,.grip.s{left:8px;right:8px;height:5px;cursor:ns-resize}
+.grip.w,.grip.e{top:8px;bottom:8px;width:5px;cursor:ew-resize}
+.grip:is(.nw,.sw,.se,.ne){width:12px;height:12px;cursor:nwse-resize}
+.grip.ne,.grip.sw{cursor:nesw-resize}
+.grip:is(.n,.nw,.ne){top:0}
+.grip:is(.e,.se,.ne){right:0}
+.grip:is(.s,.sw,.se){bottom:0}
+.grip:is(.w,.nw,.sw){left:0}
+:is(.full,.tiled) .grip{display:none}
+#snap{position:absolute;border:2px solid #ffa576;background:#e954203f;border-radius:8px;pointer-events:none}
+.terminal{background:#2b0926f5;backdrop-filter:blur(18px)}
+.terminal-scroll{flex:1;min-height:0;padding:clamp(1.25rem,4.2cqw,2.6rem);overflow:auto;scrollbar-color:#ffffff42 transparent;overscroll-behavior:contain;font:1rem/1.6 var(--mono)}
+#terminal-output,.section-content{overflow-wrap:anywhere}
+.boot p{margin:0}
+.greeting{color:#dfc7da;font-size:.92rem}
+.greeting span,.identity span{color:#ff8c57}
+.identity{gap:1.2rem;margin:1.4rem 0 1.3rem}
+.identity .brand{flex:none;width:clamp(4rem,11cqw,6.2rem);aspect-ratio:1}
+h1{font:700 clamp(2.05rem,5.8cqw,3.45rem)/1.16 var(--sans);letter-spacing:-.045em;margin:0 0 .32rem}
+.identity p{font:1rem/1.5 var(--sans);color:#f5dfef}
+.facts{gap:.7rem 1.55rem;flex-wrap:wrap;font-size:.875rem;color:#e4cbde}
+.facts>span{gap:.5rem}
+.available{color:var(--green)}
+.available:before{content:"";width:8px;height:8px;background:var(--green);border-radius:100%;box-shadow:0 0 10px #a4eb8477}
+.actions{margin:1.65rem 0 1.25rem;gap:.75rem;flex-wrap:wrap}
+.actions>*,.action-button,#unlock{min-height:2.6rem;border:1px solid #ffffff38;border-radius:7px;padding:.6rem 1rem;gap:.55rem;font:700 .9rem var(--sans);text-decoration:none;color:white;background:#ffffff10;justify-content:center}
+.actions a,#unlock{background:#c74416;border-color:#ff8145}
+.actions>*:hover,.action-button:hover,#unlock:hover{filter:brightness(1.18);border-color:#ffc9aa}
+.guide{color:#e5cfe1;font-size:.92rem}
+.inline-command{color:#ffab78;font:inherit;text-decoration:underline;text-underline-offset:3px}
+.command-line{display:flex;gap:.58rem;align-items:center;margin-top:1rem}
+.input-wrap:before{background:#f5e9f1;border-radius:0}
+.terminal-status{background:#21112199;gap:1.5rem;border-top:1px solid #fcdaff22;padding:.65rem 1.2rem;color:#e1cddd;font: .8rem var(--mono)}
+kbd{margin-right:.2rem}
+#quick-commands{display:none}
+.section-content{flex:1;min-height:0;line-height:1.55;padding:clamp(1rem,4cqw,2rem)}
+.section-heading{font-size:1.7rem}
+.project-card{background:#373338;border-color:#564e58}
+.info-line,.info-group ul,.contact-list dt{color:#e2d9e1}
+.section-content .project-list{grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+[popover]{position:fixed;inset:calc(var(--panel) + .5rem) auto auto .5rem;margin:0;background:#29272afb;border:1px solid #ffffff25;box-shadow:0 12px 36px #09041770;border-radius:16px;color:white;padding:.6rem;width:min(19rem,100vw - 1rem);max-height:calc(100dvh - var(--panel) - 1rem);font-size:.94rem}
+#applications:popover-open{display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem}
+.grid-item{flex-direction:column;justify-content:center;gap:.45rem;border-radius:.75rem;padding:.7rem .1rem;font-size:.875rem}
+#system{right:.5rem;left:auto}
+.menu-entry{gap:.8rem;border-radius:8px;padding:.73rem;width:100%;text-align:left}
+#notifications{left:50%;transform:translateX(-50%);width:min(22rem,100vw - 1rem);padding:1rem}
+#notifications h2,#notifications h3{font-size:1rem;margin:0}
+#calendar{display:grid;grid-template-columns:repeat(7,1fr);place-items:center;gap:3px;margin:.8rem 0;font-size:.875rem}
+#calendar>*{width:1.85rem;line-height:1.85rem;text-align:center;border-radius:50%}
+#calendar strong{background:#c64516}
+.row{justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:1px solid #ffffff20}
+#clear-notices{background:#ffffff16;padding:.32rem .6rem;border-radius:7px;font-size:.84rem}
+#feed{max-height:11rem;overflow:auto}
+.notice{gap:.7rem;padding:.6rem .4rem;font-size:.9rem}
+.notice time{margin-left:auto;font-size:.8rem;color:#d5cdda}
+#lock-screen{padding:0;width:100%;height:100%;max-width:none;max-height:none;border:0;text-align:center;background:#12071c57;backdrop-filter:blur(24px)}
+#lock-screen[open]{display:grid;place-items:center}
+#lock-screen .brand{margin-top:6vh;width:4.6rem;aspect-ratio:1}
+#lock-screen time{font:700 clamp(4.2rem,11vw,7.4rem)/1.1 var(--sans);letter-spacing:-.05em}
+#lock-screen h2{margin:.6rem 0 1.4rem}
+#lock-screen p{font-size:1.16rem;margin:.3rem 0}
+.options{gap:.75rem;margin:1rem 0;align-items:flex-start}
+.options button{font-size:.86rem;flex:1}
+.options button:before{display:block;content:"";aspect-ratio:1.75;border-radius:9px;background:linear-gradient(160deg,#311155,#a4235e 47%,#ff723a 68%,#54104f 69%,#180b2b);border:2px solid transparent;margin-bottom:.35rem}
+.options button:nth-child(2):before{filter:hue-rotate(-69deg)}
+.options button:nth-child(3):before{background:linear-gradient(45deg,#e95420,#751c50,#260e36)}
+.options button[aria-pressed=true]:before{outline:2px solid white;outline-offset:2px}
+.options button[aria-pressed=true]{color:var(--accent)}
+.row input{width:2.5rem;height:1.45rem;background:#686369;appearance:none;border-radius:2rem;cursor:pointer;flex:none}
+.row input:before{content:"";display:block;margin:.15rem;width:1.15rem;height:1.15rem;background:white;border-radius:50%}
+.row input:checked{background:#e95420}
+.row input:checked:before{margin-left:1.2rem}
+.section-content small{display:block;color:var(--muted);margin:.65rem 0}
+@container (max-width:34rem){
+ .identity{gap:.85rem;margin:1rem 0;align-items:flex-start}
+ .identity .brand{width:3.4rem}
+ .identity p{font-size:.94rem}
+ .facts{font-size:.82rem;gap:.5rem 1.25rem}
+ .terminal-scroll{font-size:.88rem;padding:1.15rem}
+ .guide,.greeting{font-size:.86rem}
+ .actions{gap:.5rem;margin:1.2rem 0}
+ .actions>*{padding:.55rem .75rem;font-size:.87rem;gap:.35rem}
+ .terminal-status{display:none}
+ #command-input{font-size:1rem}
+ .window-bar h2{position:static;transform:none;max-width:none;flex:1;margin:0 .55rem;font-size:.84rem}
+ .controls{gap:.35rem}
+ .controls button{width:1.85rem;height:1.85rem}
+ .command-reference>div{grid-template-columns:1fr;gap:.12rem}
 }
-@media (max-width: 48rem) {
-  .workspace { width: calc(100% - 2rem); padding-block: 1.8rem 1.4rem; }
-  .intro { gap: 1rem; margin-bottom: 1.35rem; }
-  .workspace-grid { grid-template-columns: minmax(0, 1fr); }
-  .terminal { height: clamp(22rem, 57svh, 28rem); }
-  .terminal-scroll { padding: 1.25rem 1.1rem 1rem; font-size: .875rem; }
-  .shortcuts { display: none; }
-  .quick-commands {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .45rem;
-    margin-top: .9rem;
-  }
-  .quick-chip {
-    border: 1px solid #795769;
-    background: #392635;
-    color: #f3dce9;
-    min-height: 2.5rem;
-    padding: .32rem .625rem;
-    border-radius: .5rem;
-    font: .8125rem var(--mono);
-  }
-  .quick-chip:hover { background: #603849; }
-  .desktop-footer { margin-top: 1.3rem; grid-template-columns: auto 1fr; }
-  .desktop-session { display: none; }
+@container (max-width:22rem){
+ .actions .icon,.identity .brand,.window-bar>.icon{display:none}
+ .terminal-scroll{padding:.85rem}
+ .actions>*{font-size:.82rem;padding:.55rem}
+ .window-bar{padding:0 .4rem}
 }
-@media (max-width: 34rem) {
-  .intro { display: grid; justify-content: start; }
-  .intro .download-button { margin: 0; align-self: start; }
-  .workspace-label, .top-divider, .panel-desktop { display: none; }
-  .top-bar { gap: .5rem; font-size: .8125rem; }
-  .applications-button { gap: .3rem; padding-inline: 0; }
-  .applications-button .icon { width: 1.05rem; height: 1.05rem; }
-  .terminal { height: clamp(20rem, 48svh, 24rem); }
-  .window-bar { grid-template-columns: auto minmax(0, 1fr) auto; padding-inline: .65rem; }
-  .window-bar h2 { overflow: hidden; white-space: nowrap; font-size: .75rem; text-align: center; text-overflow: ellipsis; }
-  .window-controls { gap: .2rem; }
-  .window-control { width: 1.875rem; height: 1.875rem; }
-  .terminal-status { display: none; }
-  #command-input { font-size: 1rem; }
-  .desktop-footer { grid-template-columns: 1fr; justify-items: center; gap: .85rem; }
-  .dock { gap: clamp(.3rem, 1.5vw, .55rem); padding-inline: .55rem; }
-  .dock .app-icon { width: clamp(1.9rem, 9vw, 2.55rem); height: clamp(1.9rem, 9vw, 2.55rem); }
-  .desktop-location { justify-self: center; }
-  .boot-brand { margin-bottom: 1.25rem; }
-  .boot-icon { width: 2.85rem; height: 2.85rem; }
-  .boot-icon .icon { width: 1.8rem; height: 1.8rem; }
-  .boot-title { font-size: 1.05rem; }
-  .section-window .project-list { grid-template-columns: 1fr; }
-  .command-reference > div { grid-template-columns: 1fr; gap: .13rem; }
+@media (max-width:760px),(max-height:500px){
+ :root{--rail:0px;--bottom:calc(3.9rem + env(safe-area-inset-bottom))}
+ #dock{inset:auto 0 0;width:100%;height:var(--bottom);flex-direction:row;padding:.25rem .35rem calc(.25rem + env(safe-area-inset-bottom));gap:0;justify-content:center}
+ #dock button{max-width:3.9rem;height:100%}
+ #dock button.running:before{left:calc(50% - 3px);top:auto;bottom:.08rem;width:6px;height:6px}
+ #dock button:after,#shortcuts,.grip,#dock [data-id=help]{display:none}
+ #dock .tile,.grid-item .tile{width:min(10vw,2.45rem)}
+ #dock .tile:is(.about,.skills,.settings){width:min(8.65vw,2.16rem)}
+ #desktop{bottom:var(--bottom)}
+ .window{animation:none}
+ .window-bar{cursor:default}
+ #desktop:has(.terminal.current:not(.full)) #quick-commands{display:flex;position:absolute;bottom:.4rem;left:0;right:0;overflow:auto;padding:.25rem .6rem;gap:.4rem;scrollbar-width:none;z-index:100}
+ .quick-chip{background:#281227de;border-radius:.45rem;padding:.55rem .65rem;font: .875rem var(--mono);border:1px solid #ffffff47}
+ .guide{font-size:0}
+ .guide .inline-command{font-size:.88rem}
+ .guide:before{content:"Type ";font-size:.88rem}
+ .guide:after{content:" to see all commands.";font-size:.88rem}
 }
-@media (forced-colors: active) {
-  .input-wrap::before, .dock-button[aria-pressed="true"]::after { forced-color-adjust: none; }
-  .window-control, .app-icon, .quick-chip { border: 1px solid ButtonText; }
+@media (max-width:560px){#apps-toggle span{display:none}.top-bar button{padding:0 .35rem;gap:.4rem}.top-bar{font-size:.82rem}#system-toggle .icon:nth-child(2){display:none}.controls button{width:2rem;height:2rem}}
+@media (max-width:350px){#clock-button .icon,#clock-button:after{display:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+:root[data-still] *{animation:none!important;transition:none!important}
+@media(forced-colors:active){.controls button,.quick-chip,.row input{border:1px solid ButtonText}.row input{appearance:auto}}
+.tile{min-height:0}
+.tile svg{min-height:0;min-width:0;display:block}
+.shortcut .tile,.grid-item .tile{height:auto;min-height:0;max-height:3.35rem}
+.shortcut .tile{height:3.35rem}
+.grid-item .tile{height:min(2.88rem,6.9dvh)}
+.shortcut .about,.shortcut .help{height:2.9rem}
+.wallpaper:before{left:82.5%;top:47.8%;width:clamp(72px,8.4vw,180px)}
+#snap{z-index:30!important}
+@media(max-height:600px){#shortcuts{gap:.15rem;top:.5rem}}
+@media (max-width:760px),(max-height:500px){.grid-item .tile{height:min(10vw,2.45rem)}}
+@media (max-width:760px) and (max-height:660px){
+ .greeting{display:none}
+ .identity{margin:.3rem 0 .75rem}
+ .actions{margin:.9rem 0}
+ .command-line{margin-top:.6rem}
 }
-
-  </style>
+@media (max-width:540px) and (min-height:680px){
+ #desktop:has(.terminal.current:not(.full)) #quick-commands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+ .quick-chip{font-size:.81rem;padding:.55rem .1rem}
+ .quick-chip:nth-child(6){grid-column:span 2}
+}
+</style>
 </head>
 <body>
   <svg class="icon-library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -597,94 +398,88 @@ kbd {
     <symbol id="i-restore" viewBox="0 0 24 24"><rect x="4" y="9" width="11" height="11" rx="1"/><path d="M9 6V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
     <symbol id="i-return" viewBox="0 0 24 24"><path d="M20 5v8a2 2 0 0 1-2 2H5m0 0 4-4m-4 4 4 4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10 3h4l.6 2.4 2 .9 2.1-1.2 2.1 3.5-1.9 1.6v3.6l1.9 1.6-2.1 3.5-2.1-1.2-2 .9L14 21h-4l-.6-2.4-2-.9-2.1 1.2-2.1-3.5 1.9-1.6v-3.6L3.2 8.6l2.1-3.5 2.1 1.2 2-.9Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 17q2-3 2-8a5 5 0 0 1 10 0q0 5 2 8ZM10 20q2 2 4 0"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m2-9q6 6 0 12"/></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m-5 0 5-5"/></symbol>
+    <symbol id="i-wall" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 2 2 4-5 6 7"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path stroke-width="3.5" d="M5 5h.01M12 5h.01M19 5h.01M5 12h.01M12 12h.01M19 12h.01M5 19h.01M12 19h.01M19 19h.01"/></symbol>
+    <symbol id="i-ubuntu" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="49" fill="#e95420"/>
+      <g fill="none" stroke="white" stroke-width="10"><circle cx="50" cy="50" r="28"/></g>
+      <g id="friend"><path d="M50 50H13" stroke="#e95420" stroke-width="4" transform="rotate(60 50 50)"/><circle cx="16" cy="50" r="10" fill="white" stroke="#e95420" stroke-width="3"/></g>
+      <use href="#friend" transform="rotate(120 50 50)"/><use href="#friend" transform="rotate(240 50 50)"/>
+    </symbol>
+    <symbol id="tile-terminal" viewBox="0 0 48 48"><rect x="2" y="5" width="44" height="38" rx="6" fill="#aaa7a9"/><rect x="4" y="7" width="40" height="34" rx="4.5" fill="#28242b"/><path d="m11 16 8 8-8 8m12 0h12" fill="none" stroke="white" stroke-width="3"/></symbol>
+    <symbol id="tile-projects" viewBox="0 0 48 48"><path fill="#f46b28" d="M2 11q0-4 4-4h12l5 5h19q4 0 4 4v21H2Z"/><rect x="5" y="14" width="38" height="18" fill="#e8e6e3" rx="2"/><path d="M2 20q0-3 3-3h38q3 0 3 3v18q0 4-4 4H6q-4 0-4-4Z" fill="url(#metal)"/><rect x="18" y="21" width="12" height="3" fill="#66505e" rx="1.5"/></symbol>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#a18a94"/><stop offset="1" stop-color="#78636e"/></linearGradient>
+    <symbol id="tile-cv" viewBox="0 0 48 48"><path fill="#f6f7fa" d="M7 5q0-3 3-3h19l12 12v29q0 3-3 3H10q-3 0-3-3Z"/><path d="M29 2v12h12" fill="#d7c9d0"/><path d="M14 12h10m-10 5h20m-20 5h15" stroke="#837782" stroke-width="2"/><rect x="4" y="26" width="34" height="15" rx="2" fill="#e34139"/><text x="21" y="37.5" fill="white" font-size="11" font-weight="bold" text-anchor="middle" font-family="sans-serif">PDF</text></symbol>
+    <symbol id="tile-contact" viewBox="0 0 48 48"><rect x="2" y="7" width="44" height="34" rx="5" fill="#379ad8"/><path fill="#2377c0" d="m3 39 21-19 21 19q-1 2-4 2H7q-3 0-4-2Z"/><path fill="#dff5ff" d="M2 12q0-5 5-5h34q5 0 5 5L26 28q-2 2-4 0Z"/></symbol>
   </svg>
-  <div class="wallpaper" aria-hidden="true"><canvas id="wallpaper"></canvas></div>
+  <div class="wallpaper" aria-hidden="true"><svg viewBox="0 0 1600 1000" preserveAspectRatio="none" width="100%" height="100%">
+ <defs>
+ <linearGradient id="dusk" x1=".24" x2=".63" y2=".82"><stop stop-color="#200d49"/><stop offset=".38" stop-color="#67135e"/><stop offset=".68" stop-color="#ba285b"/><stop offset="1" stop-color="#f15137"/></linearGradient>
+ <radialGradient id="sunset" cx=".796" cy=".55" r=".53"><stop stop-color="#ffca73"/><stop offset=".26" stop-color="#ff6a32"/><stop offset=".68" stop-color="#ec2653" stop-opacity=".3"/><stop offset="1" stop-color="#a20550" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ridge" x2=".45" y2=".95"><stop stop-color="#a81c5a"/><stop offset="1" stop-color="#440f4f"/></linearGradient>
+ <linearGradient id="slope" x2=".8" y2=".7"><stop stop-color="#210d43"/><stop offset="1" stop-color="#68134d"/></linearGradient>
+ <linearGradient id="peak" x1=".9" x2=".15" y2=".6"><stop stop-color="#32104c"/><stop offset="1" stop-color="#170d33"/></linearGradient>
+ </defs>
+ <path fill="url(#dusk)" d="M0 0h1600v1000H0Z"/>
+ <path fill="url(#sunset)" d="M0 0h1600v1000H0Z"/>
+ <g fill="#ff9a8a" opacity=".06"><path d="M0 0h670l505 486Z"/><path d="M1310 0h290v151l-383 240Z"/></g>
+ <g id="stars" fill="#ffefda"></g>
+ <path d="M0 481 175 365 321 497 589 414 736 577 875 520 1034 559 1118 503 1152 530 1196 500 1293 568 1378 485 1452 535 1600 401V1000H0" fill="#d4314b" opacity=".57"/>
+ <path d="M0 383 233 555 473 508 739 607 992 466 1171 582 1240 557 1300 600 1460 509 1600 573V1000H0" fill="#b52455" opacity=".8"/>
+ <path d="M992 466 1171 582 1110 610Z" fill="#fa4e42" opacity=".72"/>
+ <path d="M0 604 239 448 613 680 880 524 1104 688 1227 616 1282 634 1478 475 1600 530V1000H0" fill="url(#ridge)"/>
+ <path d="m1478 475-95 186-101-27Z" fill="#d43253"/><path d="m1478 475 13 148-108 38Z" fill="#a42150"/>
+ <path d="M0 435 259 602 509 710 736 753 921 615 1061 678 1141 703 1217 665 1290 689 1434 564 1600 683V1000H0" fill="#721451"/>
+ <path d="M1434 564 1350 730 1290 689Z" fill="#932059"/>
+ <path d="M0 648 269 709 427 778 635 681 1000 881 1206 712 1345 773 1600 520V1000H0" fill="url(#slope)"/>
+ <path d="m1206 712-43 164-163 5Z" fill="#991948"/>
+ <path d="M0 485 145 664 304 735 515 875 683 797 1038 927 1261 774 1337 831 1600 635V1000H0" fill="url(#peak)"/>
+ <path d="M0 485 145 664 360 860Z" fill="#411551"/><path d="M145 664 304 735 515 875 360 860Z" fill="#551549"/>
+ <path d="M1261 774 1138 923 1038 927Z" fill="#521449"/><path d="M1600 635 1475 892 1337 831Z" fill="#401449"/>
+ <path d="m0 757 365 106 190 96 174-86 271 111 262-60 178-63 160-34v173H0Z" fill="#180b2b"/>
+</svg>
+</div>
   <header class="top-bar" aria-label="Desktop panel">
-    <div class="top-left">
-      <button class="applications-button" type="button" popovertarget="applications" aria-label="Applications">
-        <svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg>
-        <span>Applications</span>
-      </button>
-      <span class="top-divider"></span><span class="workspace-label">Portfolio</span>
-    </div>
-    <time id="clock" class="clock" aria-label="Local date and time"></time>
-    <div class="top-right">
-      <span id="network-status" role="img" aria-label="Online" title="Online"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg></span>
-      <span class="panel-desktop" role="img" aria-label="Desktop workspace" title="Desktop workspace"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg></span>
-    </div>
+    <button type="button" id="apps-toggle" popovertarget="applications" aria-label="Applications"><svg class="brand" aria-hidden="true"><use href="#i-ubuntu"/></svg><span>Applications</span></button>
+    <button type="button" popovertarget="notifications" id="clock-button" aria-label="Notifications and calendar"><time id="clock"></time><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
+    <button type="button" popovertarget="system" id="system-toggle" aria-label="Quick settings"><svg class="icon" aria-hidden="true"><use id="network-icon" href="#i-wifi"/></svg><svg class="icon" aria-hidden="true"><use id="sound-icon" href="#i-muted"/></svg><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></button>
   </header>
-  <nav id="applications" class="app-menu" popover aria-label="Applications"></nav>
-  <main class="workspace">
-    <header class="intro">
-      <div>
-        <p class="availability"><span aria-hidden="true"></span> Open to PFE internships</p>
-        <h1>Khalil Hnich<span aria-hidden="true">.</span></h1>
-        <p class="subtitle">Cybersecurity engineering student <span class="subtitle-divider">/</span> Python &amp; Django developer</p>
-      </div>
-      <a class="download-button" data-download href="#terminal" download="CV_Khalil_Hnich.pdf">
-        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download CV
-      </a>
-    </header>
-    <div class="workspace-grid">
-      <section id="terminal" class="terminal window" aria-labelledby="terminal-title">
-        <header class="window-bar">
-          <div class="window-emblem"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></div>
-          <h2 id="terminal-title">khalil@ubuntu: ~</h2>
-          <div class="window-controls">
-            <button type="button" class="window-control" id="minimize-terminal" aria-label="Minimize terminal" title="Minimize"><svg class="icon" aria-hidden="true"><use href="#i-minimize"/></svg></button>
-            <button type="button" class="window-control" id="maximize-terminal" aria-label="Maximize terminal" title="Maximize" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-maximize"/></svg></button>
-            <button type="button" class="window-control close-control" id="close-terminal" aria-label="Close terminal" title="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <nav id="applications" popover aria-label="Applications"></nav>
+  <section id="notifications" popover aria-label="Notifications and calendar"><h2 id="today"></h2><div id="calendar"></div><div class="row"><h3>Notifications</h3><button type="button" id="clear-notices">Clear all</button></div><div id="feed" aria-live="polite"></div></section>
+  <nav id="system" popover aria-label="Quick settings"></nav>
+  <nav id="context" popover aria-label="Desktop actions"></nav>
+  <nav id="dock" aria-label="Desktop dock"></nav>
+  <main id="desktop" aria-label="Portfolio desktop">
+    <nav id="shortcuts" aria-label="Desktop shortcuts"></nav>
+    <div id="snap" hidden></div>
+    <section id="terminal" class="window terminal" aria-label="Terminal">
+      <div class="terminal-scroll" id="terminal-scroll">
+        <div id="terminal-output" role="log" aria-label="Terminal output" tabindex="0">
+          <div class="boot">
+            <p class="greeting">Welcome to Ubuntu <span>·</span> Portfolio session</p>
+            <div class="identity"><svg class="brand" aria-hidden="true"><use href="#i-ubuntu"/></svg><div><h1>Khalil Hnich</h1><p>Cybersecurity engineering student <span>·</span> Python &amp; Django developer</p></div></div>
+            <div class="facts"><span class="available">Open to PFE internships</span><span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Nabeul, Tunisia</span></div>
+            <div class="actions"><a data-download href="#terminal" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Download CV</a><button type="button" data-launch="projects"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>View projects</button></div>
+            <p class="guide">Type <button type="button" class="inline-command" data-command="help">help</button> to see commands or open an app from the dock.</p>
           </div>
-        </header>
-        <div class="terminal-scroll" id="terminal-scroll">
-          <div class="terminal-output" id="terminal-output" role="log" aria-label="Terminal output" tabindex="0">
-            <div class="boot">
-              <div class="boot-brand">
-                <span class="boot-icon"><svg class="icon" aria-hidden="true"><use href="#i-orbit"/></svg></span>
-                <div><p class="boot-title">Ubuntu Portfolio</p><p class="boot-caption">Interactive desktop session</p></div>
-              </div>
-              <p class="boot-status"><span>[ OK ]</span> Portfolio shell ready</p>
-              <p class="boot-welcome">Welcome to my workspace.<br>Type <button type="button" class="inline-command" data-command="help">help</button> to get started, or launch a shortcut.</p>
-            </div>
-          </div>
-          <form id="command-form" class="command-line">
+        </div>
+        <form id="command-form" class="command-line">
             <label class="sr-only" for="command-input">Terminal command</label>
             <span class="prompt" aria-hidden="true"><span>khalil@ubuntu</span>:<b>~</b>$</span>
             <div class="input-wrap"><input id="command-input" type="text" enterkeyhint="go" inputmode="text" aria-describedby="terminal-hints" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="240"></div>
             <button class="run-command" type="submit" aria-label="Run command" title="Run command"><svg class="icon" aria-hidden="true"><use href="#i-return"/></svg></button>
           </form>
-        </div>
-        <div class="terminal-status" id="terminal-hints">
-          <span><kbd>Tab</kbd> Autocomplete</span><span><kbd>↑</kbd><kbd>↓</kbd> History</span><span><kbd>Enter</kbd> Run</span>
-        </div>
-      </section>
-      <section class="terminal-idle window" id="terminal-idle" hidden aria-label="Reopen terminal">
-        <span class="app-icon app-terminal"><svg class="icon" aria-hidden="true"><use href="#i-terminal"/></svg></span>
-        <p id="terminal-idle-text"></p>
-        <button class="action-button" type="button" id="restore-terminal">Open terminal</button>
-      </section>
-      <aside class="shortcuts" aria-labelledby="shortcuts-title">
-        <h2 id="shortcuts-title"><svg class="icon" aria-hidden="true"><use href="#i-layout"/></svg> Desktop shortcuts</h2>
-        <div class="shortcut-list" id="shortcut-list"></div>
-      </aside>
-    </div>
-    <nav class="quick-commands" id="quick-commands" aria-label="Quick terminal commands"></nav>
-    <footer class="desktop-footer">
-      <span class="desktop-session"><span aria-hidden="true"></span> Local session</span>
-      <nav class="dock" id="dock" aria-label="Desktop dock"></nav>
-      <span class="desktop-location"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Nabeul, Tunisia</span>
-    </footer>
+      </div>
+      <div class="terminal-status" id="terminal-hints"><span><kbd>Tab</kbd> Autocomplete</span><span><kbd>↑</kbd> <kbd>↓</kbd> History</span><span><kbd>Enter</kbd> Run</span></div>
+    </section>
+    <nav id="quick-commands" aria-label="Quick terminal commands"></nav>
   </main>
-  <dialog id="section-dialog" class="window section-window" aria-labelledby="section-title">
-    <header class="window-bar">
-      <div class="window-emblem"><svg class="icon" aria-hidden="true"><use id="section-icon" href="#i-file"/></svg></div>
-      <h2 id="section-title"></h2>
-      <form class="window-controls" method="dialog">
-        <button type="submit" class="window-control close-control" aria-label="Close window" title="Close window"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
-      </form>
-    </header>
-    <div class="section-content" id="section-content"></div>
-  </dialog>
+  <dialog id="lock-screen" aria-label="Portfolio lock screen"><div><time id="lock-time"></time><p id="lock-date"></p><svg class="brand" aria-hidden="true"><use href="#i-ubuntu"/></svg><h2>Khalil Hnich</h2><button type="button" id="unlock">Unlock portfolio</button></div></dialog>
   <noscript><p class="noscript">Turn on JavaScript to use the portfolio and download the CV.</p></noscript>
 <script type="text/plain" id="font-licenses">
 Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
@@ -882,10 +677,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 const cvFilename = "CV_Khalil_Hnich.pdf";
 const cvBytes = Uint8Array.from(atob(document.querySelector("#cv-pdf").textContent.trim()), (byte) => byte.charCodeAt(0));
 const cvURL = URL.createObjectURL(new Blob([cvBytes], { type: "application/pdf" }));
-const heroDownload = document.querySelector("[data-download]");
-heroDownload.href = cvURL;
-heroDownload.download = cvFilename;
-
 // portfolio.js
 const profile = {
   name: "Khalil Hnich",
@@ -1056,10 +847,11 @@ const commandReference = [
   ["open <project>", "Open a project in its own window."],
   ["skills", "Browse technical skills by category."],
   ["contact, socials", "Find email, LinkedIn and GitHub."],
+  ["settings, lock", "Customize or lock the desktop."],
   ["clear", "Clear the terminal screen."],
 ];
 
-const commandNames = ["help", "about", "whoami", "cv", "resume", "projects", "ls", "cat", "open", "skills", "contact", "socials", "clear"];
+const commandNames = ["help", "about", "whoami", "cv", "resume", "projects", "ls", "cat", "open", "skills", "contact", "socials", "clear", "settings", "lock"];
 const sections = new Map([
   ["help", "help"], ["about", "about"], ["whoami", "about"], ["cv", "cv"], ["resume", "cv"],
   ["projects", "projects"], ["skills", "skills"], ["contact", "contact"], ["socials", "contact"],
@@ -1295,187 +1087,273 @@ function shellPrompt() {
   return prompt;
 }
 
-// wallpaper.js
-function drawWallpaper(canvas) {
-  const context = canvas.getContext("2d");
-  if (!context) return;
-
-  function draw() {
-    const { clientWidth: width, clientHeight: height } = canvas;
-    if (!width || !height) return;
-    const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-    const radius = Math.min(width, height) * .86;
-    const centerX = width * .8;
-    const centerY = height * .91;
-    const glow = context.createLinearGradient(width * .25, height, width, height * .23);
-    glow.addColorStop(0, "#f5a48c00");
-    glow.addColorStop(.35, "#ef926f37");
-    glow.addColorStop(.72, "#ffa4876c");
-    glow.addColorStop(1, "#edb7ca13");
-    context.lineWidth = 1;
-    context.strokeStyle = glow;
-
-    // Each contour bends around the same lower-right point.
-    for (let ring = 0; ring < 31; ring++) {
-      const scale = .26 + ring * .036;
-      context.beginPath();
-      for (let step = 0; step <= 128; step++) {
-        const angle = step / 128 * Math.PI * 2;
-        const ripple = 1 + .12 * Math.cos(angle * 3 + ring * .05) + .07 * Math.sin(angle * 2 - .4);
-        const x = centerX + Math.cos(angle) * radius * scale * ripple;
-        const y = centerY + Math.sin(angle) * radius * scale * ripple * .59 - (x - centerX) * .29;
-        if (step === 0) context.moveTo(x, y);
-        else context.lineTo(x, y);
-      }
-      context.closePath();
-      context.stroke();
-    }
-  }
-
-  let resizeFrame;
-  window.addEventListener("resize", () => {
-    cancelAnimationFrame(resizeFrame);
-    resizeFrame = requestAnimationFrame(draw);
-  });
-  draw();
-}
-
-// desktop.js
-const byId = (id) => document.getElementById(id);
+// Window manager. Each app retains its own view and bounds while minimized.
+const byId = id => document.getElementById(id);
+const desktop = byId("desktop");
 const terminal = byId("terminal");
 const scroller = byId("terminal-scroll");
 const output = byId("terminal-output");
 const input = byId("command-input");
-const idle = byId("terminal-idle");
-const dialog = byId("section-dialog");
-const dialogBody = byId("section-content");
-const menu = byId("applications");
-const maximize = byId("maximize-terminal");
+const heroDownload=document.querySelector("[data-download]");
+heroDownload.href=cvURL;
+heroDownload.download=cvFilename;
+const initialBanner = output.firstElementChild.cloneNode(true);
 const history = new CommandHistory();
-const supportsPopover = typeof menu.showPopover === "function";
-let dockTerminal;
-let dialogReturnFocus;
 let lastCompletion;
-
-function appIcon(app) {
-  const tile = element("span", `app-icon app-${app.id}`);
-  tile.append(icon(app.icon));
-  return tile;
+const compact = matchMedia("(max-width:760px),(max-height:500px)");
+const stack = [];
+const registry = new Map();
+apps.push({id:"settings",label:"Settings",icon:"settings"});
+const appFor = id => apps.find(app => app.id === id);
+const clamp = (n,min,max) => Math.max(min,Math.min(n,max));
+const current = () => stack.at(-1);
+function closeMenus(){
+  document.querySelectorAll(":popover-open").forEach(p => p.hidePopover());
 }
-
-function launch(app, trigger) {
-  if (supportsPopover) menu.hidePopover();
-  if (app.id === "terminal") {
-    restoreTerminal();
-    return;
-  }
-  showSection(app.id, trigger.closest("#applications") ? document.querySelector(".applications-button") : trigger);
+function bounds(id){
+  const W = desktop.clientWidth, H = desktop.clientHeight;
+  const offset = (stack.length%5 - 1) * 28;
+  const terminalApp = id === "terminal";
+  const w = terminalApp ? clamp(W*.64,Math.min(W-140,720),930) : Math.min(W*.78,id==="projects"?850:640);
+  const h = Math.min(H-36, terminalApp ? clamp(H*.665,500,564) :
+    ({about:405,contact:330,settings:535,skills:485,projects:680}[id]||575));
+  return {x:terminalApp?(W-w)*.255:(W-w)/2+offset,y:(H-h)/2+(terminalApp?0:offset),w,h};
 }
-
-for (const app of apps) {
-  const shortcut = button("", "shortcut-button", (event) => launch(app, event.currentTarget));
-  shortcut.append(appIcon(app), element("span", "shortcut-text", app.label));
-  if (app.id !== "terminal") {
-    shortcut.append(element("code", "command-tag", app.id));
-    byId("shortcut-list").append(shortcut);
-  }
-
-  const menuItem = button("", "menu-item", (event) => launch(app, event.currentTarget));
-  menuItem.append(appIcon(app), element("span", "shortcut-text", app.label));
-  menu.append(menuItem);
-
-  if (app.id !== "help") {
-    const dockItem = button("", "dock-button", (event) => launch(app, event.currentTarget));
-    dockItem.setAttribute("aria-label", app.label);
-    dockItem.title = app.label;
-    dockItem.append(appIcon(app));
-    byId("dock").append(dockItem);
-    if (app.id === "terminal") {
-      dockTerminal = dockItem;
-      dockTerminal.setAttribute("aria-pressed", "true");
-    }
+function snapBox(side){
+  const W = desktop.clientWidth, h = desktop.clientHeight;
+  const w = side==="full" ? W : Math.floor(W/2);
+  return {x:side==="right"?W-w:0,y:0,w,h};
+}
+function position(node,rect){
+  for(const [key,value] of Object.entries({left:rect.x,top:rect.y,width:rect.w,height:rect.h})){
+    node.style[key] = Math.round(value)+"px";
   }
 }
-
-for (const command of ["help", "about", "projects", "skills", "cv", "contact", "clear"]) {
-  byId("quick-commands").append(button(command, "quick-chip", () => {
-    restoreTerminal(false);
-    runCommand(command);
+function layout(win){
+  const {node,mode} = win;
+  const W = desktop.clientWidth, H = desktop.clientHeight;
+  const full = mode==="full";
+  node.classList.toggle("full",full);
+  node.classList.toggle("tiled",!compact.matches && !!mode && !full);
+  const name = (full?"Restore ":"Maximize ")+appFor(win.id).label;
+  win.max.title=name;
+  win.max.setAttribute("aria-label",name);
+  win.max.querySelector("use").setAttribute("href",full?"#i-restore":"#i-maximize");
+  if(compact.matches){
+    const pad = full?0:Math.min(12,W*.026);
+    const h = H-pad*2-(!full && win.id==="terminal" ? (W<=540&&innerHeight>=680?96:52):0);
+    position(node,{x:pad,y:pad,w:W-pad*2,h:Math.max(1,h)});
+  }else if(mode) position(node,snapBox(mode));
+  else{
+    let {x,y,w,h} = win.rect || bounds(win.id);
+    w=clamp(w,354,W); h=clamp(h,215,H);
+    position(node,{x:clamp(x,0,W-w),y:clamp(y,0,H-h),w,h});
+  }
+}
+function maximize(win){
+  if(win.mode==="full") win.mode=win.beforeFull||"";
+  else {win.beforeFull=win.mode;win.mode="full"}
+  layout(win);
+}
+function refresh(){
+  for(const [id,win] of registry){
+    const active = current()===win;
+    const visible = stack.includes(win) && (active||!compact.matches);
+    win.node.hidden=!visible;
+    win.node.classList.toggle("current",active);
+    win.node.style.zIndex=stack.indexOf(win)+1;
+    win.dock.classList.toggle("current",active);
+    win.dock.classList.toggle("running",win.running);
+    win.dock.setAttribute("aria-pressed",String(active));
+    if (visible) layout(win);
+  }
+}
+function unstack(win){
+  const index=stack.indexOf(win);
+  if(index>=0) stack.splice(index,1);
+}
+function focusApp(win){
+  const target=win.id==="terminal" && !matchMedia("(pointer:coarse)").matches ? input:win.node;
+  target.focus({preventScroll:true});
+}
+function raise(win,focus=true){
+  if(current()!==win){
+    unstack(win);
+    stack.push(win);
+    refresh();
+  }
+  if(focus) focusApp(win);
+}
+function hide(win,close=false){
+  unstack(win);
+  if(close){
+    win.running=false;
+    win.mode="";win.rect=null;
+    if(win.id==="terminal"){
+      output.replaceChildren(initialBanner.cloneNode(true));
+      setInput("");lastCompletion=undefined;
+    }else win.content.replaceChildren();
+  }
+  refresh();
+  if(current()) focusApp(current());
+  else win.dock.focus({preventScroll:true});
+}
+function resetLayout(){
+  for(const win of registry.values()){win.mode="";win.rect=null}
+  refresh();
+}
+function attachDrag(win,handle,edge=""){
+  handle.addEventListener("pointerdown",e=>{
+    if(compact.matches || e.button!==0 || !e.isPrimary || e.target.closest("button")) return;
+    const {node}=win, {clientX:x0,clientY:y0}=e;
+    const W=desktop.clientWidth,H=desktop.clientHeight;
+    let x=node.offsetLeft,y=node.offsetTop,w=node.offsetWidth,h=node.offsetHeight;
+    const snap=byId("snap");
+    let side="",moved=false;
+    handle.setPointerCapture(e.pointerId);
+    handle.onpointermove=ev=>{
+      if(ev.pointerId!==e.pointerId)return;
+      const dx=ev.clientX-x0,dy=ev.clientY-y0;
+      if(!moved&&Math.abs(dx)+Math.abs(dy)<4)return;
+      moved=true;
+      if(!edge){
+        if(win.mode){
+          const ratio=clamp((x0-desktop.offsetLeft-x)/w,0,1);
+          win.mode="";layout(win);
+          w=node.offsetWidth;h=node.offsetHeight;
+          x=x0-desktop.offsetLeft-w*ratio;y=y0-desktop.offsetTop-20;
+        }
+        win.rect={x:clamp(x+dx,0,W-w),y:clamp(y+dy,0,H-h),w,h};
+        side=ev.clientY<=desktop.offsetTop+8?"full":ev.clientX<=desktop.offsetLeft+10?"left":ev.clientX>=desktop.offsetLeft+W-10?"right":"";
+        snap.hidden=!side;
+        if(side){position(snap,snapBox(side));snap.style.zIndex=stack.length}
+      }else{
+        const L=edge.includes("w")?clamp(x+dx,0,x+w-354):x;
+        const T=edge.includes("n")?clamp(y+dy,0,y+h-215):y;
+        const R=edge.includes("e")?clamp(x+w+dx,x+354,W):x+w;
+        const B=edge.includes("s")?clamp(y+h+dy,y+215,H):y+h;
+        win.rect={x:L,y:T,w:R-L,h:B-T};
+      }
+      layout(win);
+    };
+    handle.onlostpointercapture=ev=>{
+      handle.onpointermove=null;snap.hidden=true;
+      if(side && moved){win.beforeFull="";win.mode=side;layout(win)}
+    };
+  });
+}
+function setupWindow(app,dock){
+  const {id,label}=app;
+  const node=id==="terminal"?terminal:element("section","window");
+  node.setAttribute("aria-label",label);
+  node.tabIndex=-1;
+  const win={node,id,dock,mode:"",running:false};
+  registry.set(id,win);
+  if(id!=="terminal"){
+    node.id="win-"+id;
+    node.setAttribute("role","dialog");
+    win.content=element("div","section-content");
+    win.content.tabIndex=0;
+    node.append(win.content);
+    desktop.append(node);
+  }
+  node.hidden=true;
+  const bar=element("header","window-bar"), controls=element("div","controls");
+  function control(action,glyph,fn){
+    const btn=button("","",fn);
+    btn.title=action+" "+label;
+    btn.setAttribute("aria-label",btn.title);
+    btn.append(icon(glyph));controls.append(btn);
+    return btn;
+  }
+  control("Minimize","minimize",()=>hide(win));
+  win.max=control("Maximize","maximize",()=>maximize(win));
+  control("Close","close",()=>hide(win,true));
+  bar.append(icon(app.icon),element("h2","",id==="terminal"?"khalil@ubuntu: ~":label),controls);
+  node.prepend(bar);
+  node.addEventListener("pointerdown",()=>raise(win,false),true);
+  node.addEventListener("focusin",()=>raise(win,false));
+  bar.ondblclick=e=>{if(!e.target.closest("button"))maximize(win)};
+  attachDrag(win,bar);
+  for(const edge of ["n","s","e","w","ne","nw","se","sw"]){
+    const grip=element("div","grip "+edge);
+    node.append(grip);attachDrag(win,grip,edge);
+  }
+}
+function showProject(project){
+  const win=registry.get("projects");
+  launch("projects");
+  const content=win.content;
+  const lastScroll=win.listScroll??content.scrollTop;
+  win.listScroll=lastScroll;
+  const back=button("Back to projects","back-button",()=>{
+    renderApp(win);
+    content.scrollTop=lastScroll;
+    content.focus({preventScroll:true});
+  });
+  content.replaceChildren(back,...projectDetail(project));
+  content.scrollTop=0;
+  back.focus({preventScroll:true});
+}
+function renderApp(win){
+  if(win.id==="terminal")return;
+  win.listScroll=undefined;
+  win.content.replaceChildren(...(win.id==="settings"?settingsView():sectionContent(win.id,showProject)));
+  win.content.scrollTop=0;
+}
+function launch(id,focus=true){
+  closeMenus();
+  const win=registry.get(id);
+  if(!win.running){
+    win.running=true;
+    if(!compact.matches&&id!=="terminal")win.rect=bounds(id);
+    renderApp(win);
+  }
+  raise(win,focus);
+  return win;
+}
+function tile(app){
+  const t=element("span","tile "+app.id);
+  const glyph=icon(app.icon);
+  if(["terminal","projects","contact","cv"].includes(app.id)){
+    glyph.removeAttribute("class");
+    glyph.querySelector("use").setAttribute("href","#tile-"+app.id);
+  }
+  t.append(glyph);return t;
+}
+for(const app of apps){
+  const {id,label}=app;
+  const dock=button("","",()=>current()?.id===id ? hide(current()):launch(id));
+  dock.dataset.id=id;
+  dock.setAttribute("aria-label",label);dock.append(tile(app));
+  byId("dock").append(dock);
+  setupWindow(app,dock);
+  const item=button("","grid-item",()=>launch(id));
+  item.append(tile(app),label);byId("applications").append(item);
+}
+for(const id of ["projects","cv","contact","about"]){
+  const app=appFor(id);
+  const shortcut=button("","shortcut",()=>launch(id));
+  shortcut.append(tile(app),id==="cv"?"CV.pdf":app.label);
+  byId("shortcuts").append(shortcut);
+}
+const gridToggle=button("","grid-toggle",()=>{});
+gridToggle.setAttribute("popovertarget","applications");
+gridToggle.setAttribute("aria-label","Show applications");
+gridToggle.append(icon("grid"));byId("dock").append(gridToggle);
+for(const command of ["help","about","projects","skills","cv","contact","clear"]){
+  byId("quick-commands").append(button(command,"quick-chip",()=>{
+    launch("terminal",false);runCommand(command);
   }));
 }
-
-function renderDialog(title, emblem, content, source) {
-  byId("section-title").textContent = title;
-  byId("section-icon").setAttribute("href", `#i-${emblem}`);
-  dialogBody.replaceChildren(...content);
-  if (!dialog.open) {
-    dialogReturnFocus = source;
-    dialog.showModal();
-  }
-  dialogBody.scrollTop = 0;
-  dialog.querySelector("button").focus();
-}
-
-function showSection(id, source) {
-  const app = apps.find((entry) => entry.id === id);
-  const content = sectionContent(id, (project, trigger) => showProject(project, trigger, true));
-  renderDialog(app.label, app.icon, content, source);
-}
-
-function showProject(project, source, fromProjects = false) {
-  const content = projectDetail(project);
-  if (fromProjects) content.unshift(button("Back to projects", "back-button", () => showSection("projects")));
-  renderDialog(project.id, "folder", content, source);
-}
-
-dialog.addEventListener("close", () => {
-  if (dialogReturnFocus?.isConnected) dialogReturnFocus.focus({ preventScroll: true });
+output.addEventListener("click",e=>{
+  const link=e.target.closest("[data-launch]");
+  if(link)launch(link.dataset.launch);
 });
-
-function setMaximized(state) {
-  terminal.classList.toggle("is-maximized", state);
-  maximize.setAttribute("aria-pressed", String(state));
-  maximize.setAttribute("aria-label", state ? "Restore terminal size" : "Maximize terminal");
-  maximize.title = state ? "Restore size" : "Maximize";
-  maximize.querySelector("use").setAttribute("href", state ? "#i-restore" : "#i-maximize");
-}
-
-function restoreTerminal(focus = true) {
-  terminal.hidden = false;
-  idle.hidden = true;
-  dockTerminal.setAttribute("aria-pressed", "true");
-  if (focus) {
-    const touch = window.matchMedia("(pointer: coarse)").matches;
-    if (touch) {
-      byId("terminal-title").scrollIntoView({ block: "nearest" });
-    } else {
-      input.focus({ preventScroll: true });
-    }
-  }
-}
-
-function hideTerminal(minimized) {
-  setMaximized(false);
-  terminal.hidden = true;
-  idle.hidden = false;
-  byId("terminal-idle-text").textContent = minimized ? "Terminal minimized." : "Terminal closed.";
-  byId("restore-terminal").textContent = minimized ? "Restore terminal" : "Open terminal";
-  dockTerminal.setAttribute("aria-pressed", "false");
-  byId("restore-terminal").focus();
-}
-
-byId("minimize-terminal").addEventListener("click", () => hideTerminal(true));
-byId("close-terminal").addEventListener("click", () => hideTerminal(false));
-byId("restore-terminal").addEventListener("click", () => restoreTerminal());
-maximize.addEventListener("click", () => setMaximized(!terminal.classList.contains("is-maximized")));
-terminal.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && terminal.classList.contains("is-maximized")) setMaximized(false);
+scroller.addEventListener("click",e=>{
+  if(e.target===scroller && !getSelection().toString())input.focus();
 });
-
+new ResizeObserver(refresh).observe(desktop);
 function scrollToEntry(entry) {
   const distance = entry.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
   const top = scroller.scrollTop + Math.max(0, distance - 18);
@@ -1487,6 +1365,11 @@ function runCommand(raw) {
   const command = raw.trim();
   if (!command) return;
   history.add(command);
+  if (/^(settings|lock)$/i.test(command)) {
+    if (command.toLowerCase() === "settings") launch("settings");
+    else lockSession();
+    return;
+  }
   const response = readCommand(command);
   if (response.clear) {
     output.replaceChildren();
@@ -1504,12 +1387,12 @@ function runCommand(raw) {
     const project = response.project;
     if (response.open) {
       result.append(element("p", "", `Opened ${project.name}.`));
-      showProject(project, document.activeElement);
+      showProject(project);
     } else {
       result.append(...projectDetail(project));
     }
   } else {
-    result.append(...sectionContent(response.section, (project, trigger) => showProject(project, trigger), true));
+    result.append(...sectionContent(response.section, showProject, true));
   }
 
   entry.append(echo, result);
@@ -1572,27 +1455,185 @@ input.addEventListener("keydown", (event) => {
   lastCompletion = input.value;
 });
 
-const dateFormat = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" });
-const timeFormat = new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-function updateClock() {
-  const now = new Date();
-  const clock = byId("clock");
-  clock.dateTime = now.toISOString();
-  clock.textContent = `${dateFormat.format(now)}  ·  ${timeFormat.format(now)}`;
+// System panel and local preferences
+const storageKey="khalil-desktop-v1";
+const prefs={bg:"sunset",sound:false,still:false,clock24:true};
+try{Object.assign(prefs,JSON.parse(localStorage.getItem(storageKey)))}catch{}
+function dateLabel(date,options){return date.toLocaleDateString("en-US",options)}
+function timeLabel(date){return date.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",hourCycle:prefs.clock24?"h23":"h12"})}
+function updateClock(){
+  const now=new Date(),time=timeLabel(now);
+  const day=dateLabel(now,{weekday:"long",month:"long",day:"numeric"});
+  byId("clock").textContent=dateLabel(now,{month:"short",day:"numeric"})+"   "+time;
+  byId("clock").dateTime=now.toISOString();
+  byId("lock-time").textContent=time;
+  byId("lock-date").textContent=day;
+  if(byId("today").textContent===day)return;
+  byId("today").textContent=day;
+  const cal=byId("calendar");
+  cal.replaceChildren();
+  for(const name of "SMTWTFS")cal.append(element("b","",name));
+  const start=new Date(now.getFullYear(),now.getMonth(),1).getDay();
+  const count=new Date(now.getFullYear(),now.getMonth()+1,0).getDate();
+  for(let d=1;d<=count;d++){
+    const cell=element(d===now.getDate()?"strong":"span","",d);
+    if(d===1)cell.style.gridColumnStart=start+1;
+    cal.append(cell);
+  }
 }
-updateClock();
-window.setInterval(updateClock, 15_000);
+function applyPrefs(){
+  document.documentElement.dataset.bg=prefs.bg;
+  document.documentElement.toggleAttribute("data-still",prefs.still);
+  byId("sound-icon").setAttribute("href",prefs.sound?"#i-sound":"#i-muted");
+  updateClock();
+  try{localStorage.setItem(storageKey,JSON.stringify(prefs))}catch{}
+}
+let audio;
+function chime(){
+  if(!prefs.sound||!window.AudioContext)return;
+  try{
+    audio??=new AudioContext();
+    if(audio.state==="suspended")audio.resume().catch(()=>{});
+    [392,523.25,659.25].forEach((frequency,i)=>{
+      const note=audio.createOscillator(),gain=audio.createGain();
+      const t=audio.currentTime+.115*i;
+      note.frequency.value=frequency;
+      gain.gain.setValueAtTime(.0001,t);
+      gain.gain.exponentialRampToValueAtTime(.056,t+.02);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+.65);
+      note.connect(gain).connect(audio.destination);
+      note.start(t);note.stop(t+.7);
+    });
+  }catch{}
+}
+function settingsView(){
+  const options=element("div","options");
+  for(const [id,label] of [["sunset","Sunset"],["twilight","Twilight"],["aubergine","Aubergine"]]){
+    const item=button(label,"",()=>{
+      prefs.bg=id;applyPrefs();
+      for(const b of options.children)b.setAttribute("aria-pressed",String(b===item));
+    });
+    item.setAttribute("aria-pressed",String(prefs.bg===id));
+    options.append(item);
+  }
+  function toggle(label,key){
+    const row=element("label","row",label),switcher=element("input");
+    switcher.type="checkbox";switcher.checked=prefs[key];switcher.setAttribute("role","switch");
+    switcher.onchange=()=>{
+      prefs[key]=switcher.checked;applyPrefs();
+      if(key==="sound")chime();
+    };
+    row.append(switcher);return row;
+  }
+  return [heading("Wallpaper"),options,toggle("24-hour clock","clock24"),toggle("Reduce motion","still"),
+    toggle("Startup and unlock sound","sound"),element("small","","Startup sound plays on the first interaction. Preferences are saved in this browser."),
+    button("Reset window layout","action-button",resetLayout),
+    element("small","","Drag a title bar to either edge to tile windows. Double-click it to maximize. Ctrl + Alt + T opens Terminal. F6 switches windows.")];
+}
+function notify(message,glyph){
+  const feed=byId("feed");
+  if(!feed.querySelector(".notice")) feed.replaceChildren();
+  const line=element("div","notice");
+  line.append(icon(glyph),element("span","",message),element("time","",timeLabel(new Date())));
+  feed.prepend(line);
+  while(feed.children.length>8)feed.lastChild.remove();
+  if(!byId("notifications").matches(":popover-open"))byId("clock-button").classList.add("has-news");
+}
+byId("notifications").addEventListener("toggle",e=>{
+  if(e.newState==="open")byId("clock-button").classList.remove("has-news");
+});
+byId("clear-notices").onclick=()=>byId("feed").replaceChildren(element("p","info-line","No notifications"));
+document.addEventListener("click",e=>{
+  if(e.target.closest("a[download]"))notify("CV download requested","download");
+});
+function network(){
+  byId("network-icon").setAttribute("href",navigator.onLine?"#i-wifi":"#i-wifi-off");
+  byId("connection").textContent=navigator.onLine?"Online":"Offline";
+}
+for(const name of ["online","offline"])window.addEventListener(name,()=>{
+  network();notify(navigator.onLine?"Back online":"Network disconnected",navigator.onLine?"wifi":"wifi-off");
+});
+const lock=byId("lock-screen");
+function lockSession(){
+  closeMenus();updateClock();lock.showModal();byId("unlock").focus();
+}
+byId("unlock").onclick=()=>lock.close();
+lock.onclose=()=>{chime();if(current())focusApp(current())};
+function menuAction(target,label,glyph,action){
+  const item=button("","menu-entry",()=>{closeMenus();action()});
+  item.append(icon(glyph),label);byId(target).append(item);
+}
+const connection=element("div","notice");
+connection.append(icon("wifi"),element("span"));
+connection.lastChild.id="connection";
+byId("system").append(connection);
+menuAction("context","Open Terminal","terminal",()=>launch("terminal"));
+menuAction("context","Change Wallpaper…","wall",()=>launch("settings").content.querySelector(".options button").focus());
+menuAction("context","Reset Window Layout","layout",resetLayout);
+for(const target of ["context","system"]){
+  menuAction(target,"Settings","settings",()=>launch("settings"));
+  menuAction(target,"Lock Screen","lock",lockSession);
+}
+function contextAt(x,y){
+  closeMenus();
+  const menu=byId("context");
+  menu.showPopover();
+  menu.style.left=clamp(x,4,innerWidth-menu.offsetWidth-4)+"px";
+  menu.style.top=clamp(y,4,innerHeight-menu.offsetHeight-4)+"px";
+  menu.firstElementChild.focus({preventScroll:true});
+}
+desktop.addEventListener("contextmenu",e=>{
+  if(e.target.closest(".window,button,a"))return;
+  e.preventDefault();contextAt(e.clientX,e.clientY);
+});
+document.addEventListener("keydown",e=>{
+  if(e.isComposing||lock.open)return;
+  if(e.ctrlKey&&e.altKey&&e.code==="KeyT"){e.preventDefault();launch("terminal");input.focus();return}
+  if(e.key==="F10"&&e.shiftKey){e.preventDefault();contextAt(innerWidth/2,innerHeight/2);return}
+  if(document.querySelector(":popover-open"))return;
+  const win=current();
+  if(e.key==="F6" && stack.length>1){
+    e.preventDefault();
+    if(e.shiftKey)stack.unshift(stack.pop());
+    else stack.push(stack.shift());
+    refresh();focusApp(current());return;
+  }
+  if(!win)return;
+  if(win.id==="terminal"&&e.target===document.body&&e.key.length===1&&!e.ctrlKey&&!e.altKey&&!e.metaKey)input.focus();
+  if(e.key==="Escape"){
+    if(win.mode) {win.mode="";layout(win)}
+    else if(win.id!=="terminal")hide(win,true);
+    else if(document.activeElement===input)setInput("");
+  }
+  if(e.ctrlKey&&e.key.toLowerCase()==="l"&&e.target===input){e.preventDefault();runCommand("clear")}
+});
+function paintStars(){
+  let seed=723;
+  function random(){seed=seed*16807%2147483647;return seed/2147483647}
+  for(let i=0;i<125;i++){
+    const star=document.createElementNS("http://www.w3.org/2000/svg","circle");
+    star.setAttribute("cx",Math.round(random()*1600));
+    star.setAttribute("cy",Math.round(random()*420));
+    star.setAttribute("r",(.4+random()*1.15).toFixed(1));
+    star.setAttribute("opacity",(.15+.57*random()).toFixed(2));
+    byId("stars").append(star);
+  }
+}
+paintStars();
+network();
+applyPrefs();
+setInterval(updateClock,10000);
+if(prefs.sound){
+  function onStart(){
+    document.removeEventListener("pointerdown",onStart);
+    document.removeEventListener("keydown",onStart);chime();
+  }
+  document.addEventListener("pointerdown",onStart);
+  document.addEventListener("keydown",onStart);
+}
+launch("terminal",false);
+notify("Portfolio session started","terminal");
 
-function updateNetwork() {
-  const status = byId("network-status");
-  status.title = navigator.onLine ? "Online" : "Offline";
-  status.setAttribute("aria-label", status.title);
-  status.querySelector("use").setAttribute("href", navigator.onLine ? "#i-wifi" : "#i-wifi-off");
-}
-window.addEventListener("online", updateNetwork);
-window.addEventListener("offline", updateNetwork);
-updateNetwork();
-drawWallpaper(byId("wallpaper"));
 </script>
 </body>
 </html>
